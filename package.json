@@ -1,0 +1,17 @@
+{
+  "name": "prism",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bend and split light to hit every coloured target. A neon laser puzzle. Made for Tinkerbin.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.4"
+  }
+}

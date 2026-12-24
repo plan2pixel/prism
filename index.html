@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#05050a" />
+    <title>Prism</title>
+    <meta name="description" content="Bend and split light to hit every coloured target. A neon laser puzzle." />
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <section id="game" class="screen game" hidden>
+      <header class="hud">
+        <button type="button" id="btn-levels" class="icon" aria-label="Levels">▦</button>
+        <div class="mid"><p id="h-level" class="h-level"></p><p id="h-hint" class="h-hint"></p></div>
+        <button type="button" class="icon mute" aria-label="Sound on">🔊</button>
+        <button type="button" id="btn-pause" class="icon" aria-label="Pause">❚❚</button>
+      </header>
+      <div class="stage"><canvas id="cv" aria-label="Light grid. Tap an empty square to place a piece, tap a mirror to turn it."></canvas></div>
+      <footer class="tray">
+        <button type="button" id="pick-mirror" class="pick" aria-pressed="true"><span class="glyph mirror"></span><b>Mirror</b><small id="n-mirror"></small></button>
+        <button type="button" id="pick-prism" class="pick" aria-pressed="false"><span class="glyph prism"></span><b>Prism</b><small id="n-prism"></small></button>
+        <button type="button" id="btn-clear" class="pick ghost"><span class="glyph">↺</span><b>Clear</b><small>all pieces</small></button>
+      </footer>
+      <div id="pause" class="overlay" hidden>
+        <div class="card small">
+          <h2>Paused</h2>
+          <button type="button" id="btn-resume" class="btn primary">Back to the light</button>
+          <button type="button" id="btn-restart" class="btn">Restart level</button>
+          <button type="button" id="btn-quit" class="btn ghost">Level list</button>
+        </div>
+      </div>
+      <div id="win" class="overlay soft" hidden>
+        <div class="card">
+          <p class="kicker" id="w-kicker">All targets lit</p>
+          <h2 id="w-title"></h2>
+          <p class="stars" id="w-stars"></p>
+          <dl class="stats">
+            <div><dt>Pieces used</dt><dd id="w-used"></dd></div>
+            <div><dt>Fewest</dt><dd id="w-need"></dd></div>
+            <div><dt>Stars so far</dt><dd id="w-total"></dd></div>
+          </dl>
+          <button type="button" id="btn-next" class="btn primary">Next level</button>
+          <button type="button" id="btn-again" class="btn">Play again</button>
+          <button type="button" id="btn-list" class="btn ghost">Level list</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="start" class="screen start">
+      <div class="card">
+        <h1 class="neon">PRISM</h1>
+        <p class="sub">Place mirrors to bend the beam. Place a prism to split white light into red, green and blue. Light every target with its own colour.</p>
+        <p class="mix"><i style="--c:#ff3b5c"></i>+<i style="--c:#2bff88"></i>=<i style="--c:#ffe14d"></i> &nbsp; <i style="--c:#2bff88"></i>+<i style="--c:#3b7bff"></i>=<i style="--c:#2bf6ff"></i> &nbsp; <i style="--c:#ff3b5c"></i>+<i style="--c:#3b7bff"></i>=<i style="--c:#ff4dff"></i></p>
+        <button type="button" id="btn-play" class="btn primary">Play <small id="play-note"></small></button>
+        <button type="button" id="btn-open-list" class="btn">Level list</button>
+        <button type="button" class="icon mute corner" aria-label="Sound on">🔊</button>
+      </div>
+    </section>
+
+    <section id="list" class="screen list" hidden>
+      <header class="list-head"><button type="button" id="btn-list-back" class="icon" aria-label="Back">←</button><h2>Levels</h2><p id="list-stars" class="list-stars"></p></header>
+      <div id="list-grid" class="list-grid"></div>
+    </section>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
