@@ -1,3 +1,4 @@
+import { hapticise } from "./fx";
 import { store } from "./store";
 
 // Small synthesised blips. Nothing plays until the player has tapped once.
@@ -37,3 +38,4 @@ export const sfx = {
   lit() { tone(1318, 0.15, "sine", 0.04); },
   win() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, 0.3, "sawtooth", 0.025, i * 0.07)); },
 };
+hapticise(sfx as unknown as Record<string, unknown>);
